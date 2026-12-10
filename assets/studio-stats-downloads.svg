@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="88" viewBox="0 0 328 88" role="img" aria-label="2,000+ Windows Setup downloads">
+  <title>2,000+ Windows Setup downloads</title>
+  <rect x=".5" y=".5" width="327" height="87" rx="12" fill="#131e27" stroke="#344854"/>
+  <rect x="15" y="20" width="48" height="48" rx="11" fill="#273a2b"/>
+  <g fill="none" stroke="#c6eea0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M39 30v18m-6-6 6 6 6-6m-17 5v9h22v-9"/></g>
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <text x="78" y="44" font-size="35" font-weight="700" fill="#f0f6fc">2,000+</text>
+    <text x="79" y="68" font-size="16" fill="#b7c8d2">Windows Setup downloads</text>
+  </g>
+</svg>

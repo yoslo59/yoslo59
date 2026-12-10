@@ -1,0 +1,41 @@
+name: Update Studio profile stats
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/studio-stats.yml'
+      - 'scripts/refresh_studio_stats.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio-profile-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'yoslo59/yoslo59' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: main
+      - name: Fetch public counts and update cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh_studio_stats.py
+      - name: Commit only when displayed numbers change
+        run: |
+          git add -- README.md assets/studio-stats-stars.svg assets/studio-stats-downloads.svg
+          if git diff --cached --quiet; then
+            echo "Milestones unchanged."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh TRELLIS Studio profile milestones'
+          git push origin HEAD:main
